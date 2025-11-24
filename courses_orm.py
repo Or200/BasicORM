@@ -26,3 +26,9 @@ def get_active_courses() -> list[Course]:
         results = session.exec(statement)
         courses = results.all()
         return courses
+
+def get_by_id(find_id):
+    with Session(engine) as session:
+        statement = select(Course).where(Course.id == find_id)
+        results = session.exec(statement)
+        return results.all()

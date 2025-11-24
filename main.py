@@ -11,3 +11,8 @@ if __name__ == "__main__":
     print("Active course")
     for c in active:
         print(f"{c.id}: {c.name} ({c.hours} hours) active={c.is_active}")
+
+    active2 = courses_orm.get_by_id(1)
+    print("################")
+    for c in active2:
+        print(f"{c.id}: {c.name} ({c.hours} hours) active={c.is_active}")
